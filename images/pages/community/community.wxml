@@ -1,0 +1,55 @@
+<!--pages/community/community.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">穿搭社区</text>
+    <button class="upload-btn" bindtap="onUpload">+ 发布</button>
+  </view>
+
+  <view class="posts">
+    <view 
+      class="post-item"
+      wx:for="{{posts}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onViewDetail"
+    >
+      <view class="post-header">
+        <image class="avatar" src="{{item.user.avatar}}" mode="aspectFill"></image>
+        <view class="user-info">
+          <text class="username">{{item.user.name}}</text>
+          <text class="time">{{item.createTime}}</text>
+        </view>
+      </view>
+      
+      <view class="post-content">
+        <text class="post-text">{{item.content}}</text>
+        <view class="post-imagesUrl">
+          <image 
+            class="post-images"
+            wx:for="{{item.images}}"
+            wx:for-item="img"
+            wx:key="*this"
+            src="{{img}}"
+            mode="aspectFill"
+          ></image>
+        </view>
+      </view>
+
+      <view class="post-footer">
+        <view class="action-item">
+          <text class="action-icon">❤️</text>
+          <text class="action-count">{{item.likes}}</text>
+        </view>
+        <view class="action-item">
+          <text class="action-icon">💬</text>
+          <text class="action-count">{{item.comments}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading">
+      <text>加载中...</text>
+    </view>
+  </view>
+</view>
+

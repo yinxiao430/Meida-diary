@@ -1,0 +1,78 @@
+<!--pages/product/product.wxml-->
+<view class="container">
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{showError}}" class="error">
+    <text>{{errorMessage}}</text>
+    <button bindtap="onRetry">重新加载</button>
+  </view>
+
+  <view wx:else class="product">
+    <!-- 图片轮播 -->
+    <swiper 
+      class="image-swiper"
+      indicator-dots="{{true}}"
+      autoplay="{{true}}"
+      interval="3000"
+      duration="500"
+      bindchange="onImageChange"
+    >
+      <block wx:if="{{product.images && product.images.length > 0}}">
+        <swiper-item wx:for="{{product.images}}" wx:key="*this">
+          <image 
+            class="product-image" 
+            src="{{item}}" 
+            mode="aspectFill"
+            binderror="onImageError"
+          ></image>
+        </swiper-item>
+      </block>
+      <block wx:else>
+        <swiper-item>
+          <image 
+            class="product-image" 
+            src="{{product.imageUrl || product.File_ID || '/images/default-product.jpg'}}" 
+            mode="aspectFill"
+            binderror="onImageError"
+          ></image>
+        </swiper-item>
+      </block>
+    </swiper>
+
+    <!-- 温度匹配提示 -->
+    <view wx:if="{{temperatureMatch}}" class="temperature-match {{matchClass}}">
+      <text>{{temperatureMatch}}</text>
+    </view>
+
+    <!-- 商品信息 -->
+    <view class="product-info">
+      <text class="product-name">{{product.name}}</text>
+      <text class="product-price">¥{{product.price}}</text>
+      <text class="product-desc">{{product.description}}</text>
+      
+      <!-- 显示数据来源 -->
+      
+    </view>
+
+    <!-- 商品详情 -->
+    <view class="product-detail">
+      <text class="detail-title">商品详情</text>
+      <view class="detail-content">
+        <text wx:if="{{product.minTemperature && product.maxTemperature}}">
+          推荐温度: {{product.minTemperature}}°C - {{product.maxTemperature}}°C
+        </text>
+        <text wx:if="{{product.size}}">尺码: {{product.size}}</text>
+        <text wx:if="{{product.color}}">颜色: {{product.color}}</text>
+        <text wx:if="{{product.material}}">材质: {{product.material}}</text>
+      </view>
+    </view>
+
+    <!-- 底部操作栏 -->
+    <view class="bottom-bar">
+      <button class="cart-btn" bindtap="onAddToCart">加入购物车</button>
+      <button class="buy-btn" bindtap="onBuy">立即购买</button>
+    </view>
+  </view>
+</view>

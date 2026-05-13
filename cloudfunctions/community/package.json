@@ -1,0 +1,10 @@
+{
+  "name": "community",
+  "version": "1.0.0",
+  "description": "Community post functions",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}
+ 

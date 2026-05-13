@@ -1,0 +1,42 @@
+<!--pages/settings/general/general.wxml-->
+<view class="container">
+  <view class="section">
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-title">自动播放视频</text>
+        <text class="setting-desc">在WiFi环境下自动播放视频</text>
+      </view>
+      <switch 
+        checked="{{generalSettings.autoPlay}}"
+        bindchange="onToggleAutoPlay"
+        color="#667eea"
+      />
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">下载质量</view>
+    <view class="quality-options">
+      <view 
+        class="quality-option {{generalSettings.downloadQuality === item ? 'active' : ''}}"
+        wx:for="{{qualityOptions}}"
+        wx:key="*this"
+        data-quality="{{item}}"
+        bindtap="onSelectQuality"
+      >
+        <text>{{item === 'high' ? '高清' : item === 'medium' ? '标清' : '流畅'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-title">缓存大小</text>
+        <text class="setting-desc">{{generalSettings.cacheSize}}</text>
+      </view>
+      <button class="clear-btn" bindtap="onClearCache">清除缓存</button>
+    </view>
+  </view>
+</view>
+

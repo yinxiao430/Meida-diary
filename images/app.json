@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/login/gender-select",
+    "pages/index/index",
+    "pages/recommend/recommend",
+    "pages/style/style",
+    "pages/ar-try/ar-try",
+    "pages/community/community",
+    "pages/community/upload/upload",
+    "pages/profile/profile",
+    "pages/profile/edit/edit",
+    "pages/virtual-avatar/virtual-avatar",
+    "pages/virtual-avatar/3d-view/3d-view",
+    "pages/product/product",
+    "pages/settings/settings",
+    "pages/settings/size/size",
+    "pages/settings/privacy/privacy",
+    "pages/settings/message/message",
+    "pages/settings/general/general",
+    "pages/settings/privacy-policy/privacy-policy"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "AI穿搭助手",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f5f5f5"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "permission": {
+    "scope.camera": {
+      "desc": "用于AR试衣功能"
+    },
+    "scope.userLocation": {
+      "desc": "用于获取天气信息"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ]
+}

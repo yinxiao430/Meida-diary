@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>创建TabBar占位图标</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .icon-container {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+        }
+        canvas {
+            border: 1px solid #ddd;
+            margin: 5px;
+        }
+        button {
+            margin: 10px 5px;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+    </style>
+</head>
+<body>
+    <h1>TabBar图标生成器</h1>
+    <p>点击按钮生成图标，然后右键保存图片到 images/ 目录</p>
+    
+    <div id="icons"></div>
+    
+    <button onclick="generateAllIcons()">生成所有图标</button>
+    <button onclick="downloadAll()">下载所有图标</button>
+
+    <script>
+        const icons = [
+            { name: 'home', text: '首页', emoji: '🏠' },
+            { name: 'recommend', text: '推荐', emoji: '⭐' },
+            { name: 'ar', text: 'AR试衣', emoji: '📷' },
+            { name: 'community', text: '社区', emoji: '👥' },
+            { name: 'profile', text: '我的', emoji: '👤' }
+        ];
+
+        function createIcon(name, text, emoji, isActive = false) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 81;
+            canvas.height = 81;
+            const ctx = canvas.getContext('2d');
+            
+            // 背景色
+            ctx.fillStyle = isActive ? '#3cc51f' : '#7A7E83';
+            ctx.fillRect(0, 0, 81, 81);
+            
+            // 绘制emoji或文字
+            ctx.font = '40px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = 'white';
+            ctx.fillText(emoji, 40.5, 40.5);
+            
+            return canvas;
+        }
+
+        function generateAllIcons() {
+            const container = document.getElementById('icons');
+            container.innerHTML = '';
+            
+            icons.forEach(icon => {
+                // 普通图标
+                const normalCanvas = createIcon(icon.name, icon.text, icon.emoji, false);
+                normalCanvas.id = `${icon.name}-normal`;
+                const normalDiv = document.createElement('div');
+                normalDiv.className = 'icon-container';
+                normalDiv.innerHTML = `<p>${icon.name}.png</p>`;
+                normalDiv.appendChild(normalCanvas);
+                container.appendChild(normalDiv);
+                
+                // 选中图标
+                const activeCanvas = createIcon(icon.name, icon.text, icon.emoji, true);
+                activeCanvas.id = `${icon.name}-active`;
+                const activeDiv = document.createElement('div');
+                activeDiv.className = 'icon-container';
+                activeDiv.innerHTML = `<p>${icon.name}-active.png</p>`;
+                activeDiv.appendChild(activeCanvas);
+                container.appendChild(activeDiv);
+            });
+        }
+
+        function downloadCanvas(canvas, filename) {
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        function downloadAll() {
+            icons.forEach(icon => {
+                const normalCanvas = document.getElementById(`${icon.name}-normal`);
+                const activeCanvas = document.getElementById(`${icon.name}-active`);
+                if (normalCanvas) downloadCanvas(normalCanvas, `${icon.name}.png`);
+                setTimeout(() => {
+                    if (activeCanvas) downloadCanvas(activeCanvas, `${icon.name}-active.png`);
+                }, 100);
+            });
+        }
+
+        // 自动生成
+        window.onload = generateAllIcons;
+    </script>
+</body>
+</html>
+

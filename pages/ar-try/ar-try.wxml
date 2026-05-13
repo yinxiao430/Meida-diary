@@ -1,0 +1,79 @@
+<!--pages/ar-try/ar-try.wxml-->
+<view class="container">
+  <!-- 未设置虚拟人物 -->
+  <view wx:if="{{!hasAvatar}}" class="empty-state">
+    <text class="empty-icon">👤</text>
+    <text class="empty-title">还没有虚拟人物</text>
+    <text class="empty-desc">设置你的虚拟人物，开始AR试衣体验</text>
+    <button class="primary-btn" bindtap="onSetAvatar">设置虚拟人物</button>
+  </view>
+
+  <!-- 已设置虚拟人物 -->
+  <view wx:else>
+    <!-- 虚拟人物信息 -->
+    <view class="avatar-card">
+      <view class="avatar-info">
+        <text class="avatar-title">我的虚拟人物</text>
+        <text class="avatar-desc">
+          <text wx:if="{{avatar.gender}}">{{avatar.gender === 'male' ? '👨' : '👩'}} </text>
+          身高: {{avatar.height}}cm | 体重: {{avatar.weight}}kg
+          <text wx:if="{{avatar.bust}}"> | 胸围: {{avatar.bust}}cm</text>
+          <text wx:if="{{avatar.waist}}"> | 腰围: {{avatar.waist}}cm</text>
+          <text wx:if="{{avatar.hips}}"> | 臀围: {{avatar.hips}}cm</text>
+        </text>
+      </view>
+      <button class="edit-btn" bindtap="onSetAvatar">编辑</button>
+    </view>
+    
+    <!-- 虚拟人物预览 -->
+    <view class="avatar-preview">
+      <view class="preview-icon">{{avatar.gender === 'male' ? '👨' : '👩'}}</view>
+      <text class="preview-text">虚拟人物已创建</text>
+      <button class="view-3d-btn" bindtap="onView3D">查看3D效果</button>
+    </view>
+
+    <!-- AR试衣按钮 -->
+    <view class="ar-section">
+      <button class="ar-btn" bindtap="onStartARTry">
+        <text class="ar-icon">📷</text>
+        <text class="ar-text">开始AR试衣</text>
+      </button>
+    </view>
+
+    <!-- 衣物列表 -->
+    <view class="clothes-section">
+      <text class="section-title">选择衣物</text>
+      <view class="clothes-list">
+        <view 
+          class="clothes-item"
+          wx:for="{{clothesList}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onSelectClothes"
+        >
+          <image class="clothes-image" src="{{item.image}}" mode="aspectFill"></image>
+          <text class="clothes-name">{{item.name}}</text>
+          <text class="clothes-price">¥{{item.price}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 相机界面 -->
+  <view wx:if="{{showCamera}}" class="camera-modal">
+    <view class="camera-header">
+      <text class="camera-title">AR试衣</text>
+      <text class="close-btn" bindtap="onCloseCamera">✕</text>
+    </view>
+    <camera 
+      class="camera"
+      device-position="front"
+      flash="off"
+      bindinitdone="initCamera"
+    ></camera>
+    <view class="camera-controls">
+      <button class="take-photo-btn" bindtap="onTakePhoto">拍照</button>
+    </view>
+  </view>
+</view>
+

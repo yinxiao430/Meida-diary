@@ -1,0 +1,39 @@
+<!--pages/login/login.wxml-->
+<view class="container">
+  <view class="login-content">
+    <!-- Logo/图标 -->
+    <view class="logo-section">
+      <text class="logo-icon">👗</text>
+      <text class="app-name">AI穿搭助手</text>
+      <text class="app-slogan">智能推荐，打造专属风格</text>
+    </view>
+
+    <!-- 登录按钮 -->
+    <view class="login-buttons">
+      <button 
+        class="login-btn wechat-login"
+        bindtap="onDirectLogin"
+      >
+        <text class="btn-icon">🚀</text>
+        <text class="btn-text">开始使用</text>
+      </button>
+    </view>
+
+    <!-- 功能说明 -->
+    <view class="features">
+      <view class="feature-item">
+        <text class="feature-icon">✨</text>
+        <text class="feature-text">智能穿搭推荐</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">🎨</text>
+        <text class="feature-text">风格识别分析</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">👗</text>
+        <text class="feature-text">AR虚拟试衣</text>
+      </view>
+    </view>
+  </view>
+</view>
+

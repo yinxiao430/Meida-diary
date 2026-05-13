@@ -1,0 +1,53 @@
+<!--pages/settings/privacy/privacy.wxml-->
+<view class="container">
+  <view class="section">
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-title">显示个人资料</text>
+        <text class="setting-desc">允许其他用户查看你的个人资料</text>
+      </view>
+      <switch 
+        checked="{{privacySettings.showProfile}}"
+        bindchange="onToggleShowProfile"
+        color="#667eea"
+      />
+    </view>
+
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-title">允许被搜索</text>
+        <text class="setting-desc">允许其他用户通过搜索找到你</text>
+      </view>
+      <switch 
+        checked="{{privacySettings.allowSearch}}"
+        bindchange="onToggleAllowSearch"
+        color="#667eea"
+      />
+    </view>
+
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-title">显示位置信息</text>
+        <text class="setting-desc">在个人资料中显示你的位置</text>
+      </view>
+      <switch 
+        checked="{{privacySettings.showLocation}}"
+        bindchange="onToggleShowLocation"
+        color="#667eea"
+      />
+    </view>
+
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-title">推荐给好友</text>
+        <text class="setting-desc">允许系统将你推荐给可能认识的人</text>
+      </view>
+      <switch 
+        checked="{{privacySettings.allowRecommend}}"
+        bindchange="onToggleAllowRecommend"
+        color="#667eea"
+      />
+    </view>
+  </view>
+</view>
+

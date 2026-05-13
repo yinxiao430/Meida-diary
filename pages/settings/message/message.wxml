@@ -1,0 +1,65 @@
+<!--pages/settings/message/message.wxml-->
+<view class="container">
+  <view class="section">
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-title">推送通知</text>
+        <text class="setting-desc">接收应用推送通知</text>
+      </view>
+      <switch 
+        checked="{{messageSettings.pushNotification}}"
+        bindchange="onTogglePushNotification"
+        color="#667eea"
+      />
+    </view>
+
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-title">新粉丝通知</text>
+        <text class="setting-desc">有人关注你时通知</text>
+      </view>
+      <switch 
+        checked="{{messageSettings.newFollower}}"
+        bindchange="onToggleNewFollower"
+        color="#667eea"
+      />
+    </view>
+
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-title">点赞通知</text>
+        <text class="setting-desc">有人点赞你的内容时通知</text>
+      </view>
+      <switch 
+        checked="{{messageSettings.newLike}}"
+        bindchange="onToggleNewLike"
+        color="#667eea"
+      />
+    </view>
+
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-title">评论通知</text>
+        <text class="setting-desc">有人评论你的内容时通知</text>
+      </view>
+      <switch 
+        checked="{{messageSettings.newComment}}"
+        bindchange="onToggleNewComment"
+        color="#667eea"
+      />
+    </view>
+
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-title">系统消息</text>
+        <text class="setting-desc">接收系统重要消息通知</text>
+      </view>
+      <switch 
+        checked="{{messageSettings.systemMessage}}"
+        bindchange="onToggleSystemMessage"
+        color="#667eea"
+      />
+    </view>
+  </view>
+</view>
+

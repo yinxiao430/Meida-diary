@@ -1,0 +1,88 @@
+<!--pages/virtual-avatar/virtual-avatar.wxml-->
+<view class="container">
+  <view class="form">
+    <view class="form-item">
+      <text class="label">性别</text>
+      <radio-group class="radio-group" bindchange="onGenderChange">
+        <label class="radio-label">
+          <radio value="male" checked="{{avatar.gender === 'male'}}"/>男
+        </label>
+        <label class="radio-label">
+          <radio value="female" checked="{{avatar.gender === 'female'}}"/>女
+        </label>
+      </radio-group>
+    </view>
+
+    <view class="form-item">
+      <text class="label">身高 (cm)</text>
+      <input 
+        class="input" 
+        type="number" 
+        value="{{avatar.height}}"
+        placeholder="请输入身高"
+        bindinput="onHeightInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="label">体重 (kg)</text>
+      <input 
+        class="input" 
+        type="number" 
+        value="{{avatar.weight}}"
+        placeholder="请输入体重"
+        bindinput="onWeightInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="label">胸围 (cm)</text>
+      <input 
+        class="input" 
+        type="number" 
+        value="{{avatar.bust}}"
+        placeholder="请输入胸围"
+        bindinput="onBustInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="label">腰围 (cm)</text>
+      <input 
+        class="input" 
+        type="number" 
+        value="{{avatar.waist}}"
+        placeholder="请输入腰围"
+        bindinput="onWaistInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="label">臀围 (cm)</text>
+      <input 
+        class="input" 
+        type="number" 
+        value="{{avatar.hips}}"
+        placeholder="请输入臀围"
+        bindinput="onHipsInput"
+      />
+    </view>
+
+    <button 
+      class="save-btn" 
+      bindtap="onSave"
+      loading="{{loading}}"
+    >
+      保存
+    </button>
+    
+    <button 
+      class="view-3d-btn" 
+      bindtap="onView3D"
+      wx:if="{{avatar.height}}"
+    >
+      查看3D效果
+    </button>
+  </view>
+</view>
+

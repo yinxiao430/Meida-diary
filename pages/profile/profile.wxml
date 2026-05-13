@@ -1,0 +1,41 @@
+<!--pages/profile/profile.wxml-->
+<view class="container">
+  <!-- 用户信息 -->
+  <view class="user-section">
+    <view class="avatar-wrapper" bindtap="onChangeAvatar">
+      <image 
+        class="avatar" 
+        src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" 
+        mode="aspectFill"
+      ></image>
+      <view class="avatar-edit-badge">
+        <text class="edit-icon">✏️</text>
+      </view>
+    </view>
+    <view class="nickname-wrapper" bindtap="onChangeNickname">
+      <text class="username">{{userInfo.nickName || '未登录'}}</text>
+      <text class="edit-hint">点击修改</text>
+    </view>
+  <view class="edit-profile-btn" bindtap="onEditProfile">
+    编辑资料
+  </view>
+  </view>
+
+  <!-- 菜单列表 -->
+  <view class="menu-list">
+    <view 
+      class="menu-item"
+      wx:for="{{menuItems}}"
+      wx:key="text"
+      wx:for-index="idx"
+      data-url="{{item.url}}"
+      data-index="{{idx}}"
+      bindtap="onMenuClick"
+    >
+      <text class="menu-icon">{{item.icon}}</text>
+      <text class="menu-text">{{item.text}}</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+</view>
+

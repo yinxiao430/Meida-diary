@@ -1,0 +1,90 @@
+/* pages/settings/general/general.wxss */
+.container {
+  background: #f5f7fa;
+  min-height: 100vh;
+  padding: 20rpx;
+}
+
+.section {
+  background: white;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.section-title {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.setting-info {
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.setting-title {
+  font-size: 28rpx;
+  color: #333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.setting-desc {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+}
+
+.quality-options {
+  display: flex;
+  gap: 15rpx;
+}
+
+.quality-option {
+  flex: 1;
+  padding: 22rpx;
+  text-align: center;
+  border: 3rpx solid #e5e5e5;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  color: #333;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+  transition: all 0.3s;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  font-weight: 500;
+}
+
+.quality-option.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-color: #667eea;
+  box-shadow: 0 4rpx 15rpx rgba(102, 126, 234, 0.4);
+  transform: scale(1.05);
+}
+
+.clear-btn {
+  padding: 12rpx 28rpx;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+  color: white;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  border: none;
+  box-shadow: 0 4rpx 15rpx rgba(255, 107, 107, 0.3);
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.clear-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 2rpx 8rpx rgba(255, 107, 107, 0.3);
+}
+

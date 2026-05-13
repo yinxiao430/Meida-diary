@@ -1,0 +1,41 @@
+<!--pages/virtual-avatar/3d-view/3d-view.wxml-->
+<view class="container">
+  <view class="canvas-container">
+    <canvas 
+      type="2d" 
+      id="avatar-canvas"
+      class="avatar-canvas"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+    ></canvas>
+  </view>
+  
+  <view class="info-panel" wx:if="{{avatar}}">
+    <view class="info-item">
+      <text class="info-label">身高:</text>
+      <text class="info-value">{{avatar.height}}cm</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label">体重:</text>
+      <text class="info-value">{{avatar.weight}}kg</text>
+    </view>
+    <view class="info-item" wx:if="{{avatar.bust}}">
+      <text class="info-label">胸围:</text>
+      <text class="info-value">{{avatar.bust}}cm</text>
+    </view>
+    <view class="info-item" wx:if="{{avatar.waist}}">
+      <text class="info-label">腰围:</text>
+      <text class="info-value">{{avatar.waist}}cm</text>
+    </view>
+    <view class="info-item" wx:if="{{avatar.hips}}">
+      <text class="info-label">臀围:</text>
+      <text class="info-value">{{avatar.hips}}cm</text>
+    </view>
+  </view>
+  
+  <view class="controls">
+    <button class="reset-btn" bindtap="onReset">重置视角</button>
+  </view>
+</view>
+

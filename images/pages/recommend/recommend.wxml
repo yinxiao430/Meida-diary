@@ -1,0 +1,62 @@
+<!--pages/recommend/recommend.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">智能推荐</text>
+  </view>
+
+  <!-- 筛选条件 -->
+  <view class="filters">
+    <view class="filter-group">
+      <text class="filter-label">场景</text>
+      <view class="filter-options">
+        <view 
+          class="filter-option {{filters.scene === item ? 'active' : ''}}"
+          wx:for="{{scenes}}"
+          wx:key="*this"
+          data-scene="{{item}}"
+          bindtap="onSelectScene"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <view class="filter-group">
+      <text class="filter-label">季节</text>
+      <view class="filter-options">
+        <view 
+          class="filter-option {{filters.season === item ? 'active' : ''}}"
+          wx:for="{{seasons}}"
+          wx:key="*this"
+          data-season="{{item}}"
+          bindtap="onSelectSeason"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 推荐列表 -->
+  <view class="recommendations">
+    <view wx:if="{{loading}}" class="loading">
+      <text>加载中...</text>
+    </view>
+    
+    <view 
+      class="outfit-item"
+      wx:for="{{recommendations}}"
+      wx:key="id"
+      data-index="{{index}}"
+      bindtap="onViewOutfit"
+    >
+      <image class="outfit-image" src="{{item.imageUrl}}" mode="aspectFill"></image>
+      <view class="outfit-content">
+        <text class="outfit-title">{{item.title}}</text>
+        <text class="outfit-desc">{{item.description}}</text>
+        <text class="outfit-price">¥{{item.price}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+

@@ -1,0 +1,89 @@
+/* pages/virtual-avatar/virtual-avatar.wxss */
+.container {
+  padding: 20rpx;
+  background: #f5f7fa;
+  min-height: 100vh;
+}
+
+.form {
+  background: white;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.form-item {
+  margin-bottom: 40rpx;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #333;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.input {
+  width: 100%;
+  padding: 22rpx;
+  border: 2rpx solid #e5e5e5;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  background: #fafafa;
+  transition: all 0.3s;
+}
+
+.input:focus {
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 4rpx rgba(102, 126, 234, 0.1);
+}
+
+.radio-group {
+  display: flex;
+  gap: 40rpx;
+}
+
+.radio-label {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.save-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 28rpx;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+  border: none;
+  margin-top: 40rpx;
+  box-shadow: 0 8rpx 20rpx rgba(102, 126, 234, 0.3);
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.save-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 10rpx rgba(102, 126, 234, 0.3);
+}
+
+.view-3d-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  padding: 28rpx;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+  border: none;
+  margin-top: 20rpx;
+  box-shadow: 0 8rpx 20rpx rgba(245, 87, 108, 0.3);
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.view-3d-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 10rpx rgba(245, 87, 108, 0.3);
+}
+

@@ -1,0 +1,26 @@
+# 小程序
+project.private.config.json
+
+# Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# 上传文件
+server/uploads/*
+!server/uploads/.gitkeep
+
+# 环境变量
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 系统文件
+.DS_Store
+Thumbs.db
+

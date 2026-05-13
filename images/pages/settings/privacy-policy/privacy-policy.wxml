@@ -1,0 +1,7 @@
+<!--pages/settings/privacy-policy/privacy-policy.wxml-->
+<view class="container">
+  <view class="content">
+    <text class="text">{{content}}</text>
+  </view>
+</view>
+

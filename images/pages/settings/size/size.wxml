@@ -1,0 +1,63 @@
+<!--pages/settings/size/size.wxml-->
+<view class="container">
+  <view class="section">
+    <view class="section-title">上装尺码</view>
+    <view class="size-options">
+      <view 
+        class="size-option {{sizeInfo.top === item ? 'active' : ''}}"
+        wx:for="{{topSizes}}"
+        wx:key="*this"
+        data-size="{{item}}"
+        bindtap="onSelectTopSize"
+      >
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">下装尺码</view>
+    <view class="size-options">
+      <view 
+        class="size-option {{sizeInfo.bottom === item ? 'active' : ''}}"
+        wx:for="{{bottomSizes}}"
+        wx:key="*this"
+        data-size="{{item}}"
+        bindtap="onSelectBottomSize"
+      >
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">连衣裙尺码</view>
+    <view class="size-options">
+      <view 
+        class="size-option {{sizeInfo.dress === item ? 'active' : ''}}"
+        wx:for="{{dressSizes}}"
+        wx:key="*this"
+        data-size="{{item}}"
+        bindtap="onSelectDressSize"
+      >
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">鞋码</view>
+    <view class="size-options">
+      <view 
+        class="size-option {{sizeInfo.shoes === item ? 'active' : ''}}"
+        wx:for="{{shoeSizes}}"
+        wx:key="*this"
+        data-size="{{item}}"
+        bindtap="onSelectShoeSize"
+      >
+        {{item}}
+      </view>
+    </view>
+  </view>
+</view>
+

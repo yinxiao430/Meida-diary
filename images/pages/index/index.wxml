@@ -1,0 +1,118 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 顶部我的入口 -->
+  <view class="header-actions">
+    <view class="my-entry" bindtap="onGoToProfile">
+      <text class="my-icon">👤</text>
+      <text class="my-text">我的</text>
+    </view>
+  </view>
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 主要内容 -->
+  <view wx:else>
+    <!-- 性别选择器（未设置性别时显示） -->
+    <view wx:if="{{showGenderSelector}}" class="gender-selector">
+      <view class="gender-selector-content">
+        <text class="gender-title">选择你的性别</text>
+        <text class="gender-desc">帮助我们为你推荐更合适的穿搭</text>
+        <view class="gender-options">
+          <view 
+            class="gender-option"
+            data-gender="male"
+            bindtap="onSelectGender"
+          >
+            <text class="gender-icon">👨</text>
+            <text class="gender-label">男</text>
+          </view>
+          <view 
+            class="gender-option"
+            data-gender="female"
+            bindtap="onSelectGender"
+          >
+            <text class="gender-icon">👩</text>
+            <text class="gender-label">女</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 性别显示（已设置性别时显示） -->
+    <view wx:if="{{!showGenderSelector && userGender}}" class="gender-badge">
+      <text class="gender-badge-icon">{{userGender === 'male' ? '👨' : '👩'}}</text>
+      <text class="gender-badge-text">{{userGender === 'male' ? '男' : '女'}}</text>
+      <text class="gender-badge-edit" bindtap="onChangeGender">修改</text>
+    </view>
+
+    <!-- 天气卡片 -->
+    <view class="weather-card" wx:if="{{weather}}">
+      <view class="weather-info">
+        <text class="temperature">{{weather.temperature}}°C</text>
+        <text class="condition">{{weather.condition}}</text>
+      </view>
+      <view class="weather-desc">
+        <text>湿度 {{weather.humidity}}%</text>
+      </view>
+    </view>
+
+    <!-- 今日推荐 -->
+    <view class="section" wx:if="{{todayOutfit}}">
+      <view class="section-header">
+        <text class="section-title">今日推荐</text>
+        <text class="section-more" bindtap="onViewRecommendation">更多 ></text>
+      </view>
+      <view class="outfit-card">
+        <image class="outfit-image" src="{{todayOutfit.imageUrl}}" mode="aspectFill"></image>
+        <view class="outfit-info">
+          <text class="outfit-title">{{todayOutfit.title}}</text>
+          <text class="outfit-desc">{{todayOutfit.description}}</text>
+          <view class="outfit-items">
+            <view 
+              class="outfit-item" 
+              wx:for="{{todayOutfit.items}}" 
+              wx:key="id"
+              data-id="{{item.id}}"
+              bindtap="onViewProduct"
+            >
+              <image 
+                class="item-image" 
+                src="{{item.image}}" 
+                mode="aspectFill"
+                lazy-load="{{true}}"
+                binderror="onImageError"
+                data-index="{{index}}"
+              ></image>
+              <text class="item-name">{{item.name}}</text>
+              <text class="item-price">¥{{item.price}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 快速操作 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">快速开始</text>
+      </view>
+      <view class="quick-actions">
+        <view 
+          class="action-item" 
+          wx:for="{{quickActions}}" 
+          wx:key="text"
+          data-url="{{item.url}}"
+          bindtap="onQuickAction"
+          style="background: {{item.color || 'white'}}"
+        >
+          <view class="action-icon-wrapper">
+            <text class="action-icon">{{item.icon}}</text>
+          </view>
+          <text class="action-text">{{item.text}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

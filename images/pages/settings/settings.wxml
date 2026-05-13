@@ -1,0 +1,68 @@
+<!--pages/settings/settings.wxml-->
+<view class="container">
+  <!-- 我的尺码 -->
+  <view class="section">
+    <view class="section-title">个人设置</view>
+    <view class="menu-item" bindtap="onGoToSize">
+      <text class="menu-icon">📏</text>
+      <text class="menu-text">我的尺码</text>
+      <text class="menu-value">{{sizeInfo.top}} / {{sizeInfo.bottom}}</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+
+  <!-- 隐私设置 -->
+  <view class="section">
+    <view class="section-title">隐私与安全</view>
+    <view class="menu-item" bindtap="onGoToPrivacy">
+      <text class="menu-icon">🔒</text>
+      <text class="menu-text">隐私设置</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+
+  <!-- 消息设置 -->
+  <view class="section">
+    <view class="section-title">通知设置</view>
+    <view class="menu-item" bindtap="onGoToMessage">
+      <text class="menu-icon">🔔</text>
+      <text class="menu-text">消息设置</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+
+  <!-- 通用设置 -->
+  <view class="section">
+    <view class="section-title">通用</view>
+    <view class="menu-item" bindtap="onGoToGeneral">
+      <text class="menu-icon">⚙️</text>
+      <text class="menu-text">通用设置</text>
+      <text class="menu-value">缓存: {{generalSettings.cacheSize}}</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+
+  <!-- 关于 -->
+  <view class="section">
+    <view class="section-title">关于</view>
+    <view class="menu-item" bindtap="onViewPrivacyPolicy">
+      <text class="menu-icon">📄</text>
+      <text class="menu-text">隐私政策</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+
+  <!-- 账号操作 -->
+  <view class="section">
+    <view class="menu-item" bindtap="onSwitchAccount">
+      <text class="menu-icon">🔄</text>
+      <text class="menu-text">切换账号</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item logout-item" bindtap="onLogout">
+      <text class="menu-icon">🚪</text>
+      <text class="menu-text logout-text">退出登录</text>
+    </view>
+  </view>
+</view>
+

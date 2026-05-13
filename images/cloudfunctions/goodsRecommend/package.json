@@ -1,0 +1,10 @@
+{
+  "name": "goodsRecommend",
+  "version": "1.0.0",
+  "description": "根据筛选条件返回穿搭推荐",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}
+

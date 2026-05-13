@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="section">
+    <view class="row avatar-row">
+      <text class="label">头像</text>
+      <image class="avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" bindtap="onChooseAvatar" mode="aspectFill"></image>
+    </view>
+    <view class="row">
+      <text class="label">昵称</text>
+      <input class="input" value="{{userInfo.nickName}}" data-field="userInfo.nickName" bindinput="onInputChange" maxlength="20" placeholder="请输入昵称" />
+    </view>
+    <view class="row">
+      <text class="label">性别</text>
+      <picker mode="selector" range="{{genderOptions}}" range-key="label" value="{{genderIndex}}" bindchange="onGenderChange">
+        <view class="picker-value">{{genderText || '请选择'}}</view>
+      </picker>
+    </view>
+    <view class="row">
+      <text class="label">手机号</text>
+      <input class="input" type="number" maxlength="11" value="{{profile.phone}}" data-field="profile.phone" bindinput="onInputChange" placeholder="请输入手机号" />
+    </view>
+    <view class="row">
+      <text class="label">生日</text>
+      <picker mode="date" value="{{profile.birthday}}" bindchange="onDateChange">
+        <view class="picker-value">{{profile.birthday || '请选择日期'}}</view>
+      </picker>
+    </view>
+    <view class="row">
+      <text class="label">身高(cm)</text>
+      <input class="input" type="number" value="{{profile.height}}" data-field="profile.height" bindinput="onInputChange" placeholder="请输入身高" />
+    </view>
+    <view class="row">
+      <text class="label">体重(kg)</text>
+      <input class="input" type="number" value="{{profile.weight}}" data-field="profile.weight" bindinput="onInputChange" placeholder="请输入体重" />
+    </view>
+  </view>
+
+  <button class="save-btn" type="primary" loading="{{loading}}" disabled="{{loading}}" bindtap="onSubmit">
+    保存资料
+  </button>
+</view>
+
